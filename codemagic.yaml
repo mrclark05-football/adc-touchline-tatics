@@ -1,0 +1,32 @@
+workflows:
+  android-debug:
+    name: ADC Android test APK
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android project
+        script: flutter create --platforms=android --org uk.co.adcfootballdevelopment --project-name adc_touchline .
+      - name: Install dependencies
+        script: flutter pub get
+      - name: Analyse source
+        script: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Build test APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+  ios-unsigned:
+    name: ADC iOS unsigned build
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Generate iOS project
+        script: flutter create --platforms=ios --org uk.co.adcfootballdevelopment --project-name adc_touchline .
+      - name: Install dependencies
+        script: flutter pub get
+      - name: Analyse source
+        script: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Build unsigned iOS app
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app

@@ -1,0 +1,11 @@
+# ADC Touchline Tactics Pro — starter source
+Requires Flutter SDK. Generate platform scaffolding in this folder with `flutter create --platforms=android,ios .`, retaining lib/main.dart and pubspec.yaml (back them up first). Run `flutter pub get`, `flutter analyze`, then `flutter run` on a connected device. Android: `flutter build apk`; iOS: on macOS with Xcode, configure signing and run `flutter build ipa`.
+Prototype includes draggable markers, formations, schematic pitch variants, eight starter drills, notes, simple profiles, quiz, and one local save slot. Long press removes a marker; tap renames it. Not compiled or tested. No subscriptions, animation, export, separate goalkeeper module, or full 40-drill library yet. Use initials for children; local storage is not encrypted. No store submission included.
+
+Positional play update: 16 numbered zones, nearest-neighbour triangle overlay, hide player names, 14 coaching patterns (three with board presets). Other patterns append coaching notes. Not compiled or tested.
+
+## Cloud build with Codemagic
+Upload the contents of this directory (not the ZIP itself) to a GitHub repository, with codemagic.yaml at its root. Connect the repository in Codemagic and select the Android test APK workflow. The iOS workflow builds an unsigned app for build verification only; it cannot be installed on an iPhone until signed with an appropriate Apple developer identity and provisioning profile. For store release configure signing, bundle identifiers, icons, privacy information and release builds separately. These workflows have not been executed here. Flutter create may generate a default widget test; replace that test before running flutter test.
+
+## Membership prototype v0.2
+Free starts by default. Upgrade CTA opens plan comparison; debug builds have a Pro preview toggle. Production billing is deliberately disabled: configure adc_pro_monthly in both stores at £4.99/month, implement backend receipt verification and subscription expiry/revocation, then enable checkout and complete verified purchases. Do not publish before this is implemented. Existing single-save storage is retained; multiple saved plans, 40 drills, animations, sharing and dedicated goalkeeper academy are not implemented yet. Flutter compilation and device testing remain required.
